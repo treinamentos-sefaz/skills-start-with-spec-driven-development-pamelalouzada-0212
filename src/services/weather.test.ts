@@ -46,7 +46,7 @@ describe("searchLocations", () => {
 });
 
 describe("fetchWeather", () => {
-  it("CA2.1-CA2.4: solicita somente o clima atual", async () => {
+  it("CA2.1-CA2.4: solicita o clima atual com fuso automático", async () => {
     const current = {
       temperature_2m: 24,
       apparent_temperature: 25,
@@ -103,6 +103,9 @@ describe("fetchWeather", () => {
 
     expect(result).toEqual({ location, current, daily });
     expect(result.daily.time).toHaveLength(7);
+    expect(result.daily.temperature_2m_max).toHaveLength(7);
+    expect(result.daily.temperature_2m_min).toHaveLength(7);
+    expect(result.daily.weather_code).toHaveLength(7);
 
     const url = new URL(fetchMock.mock.calls[0][0] as string);
     expect(url.searchParams.get("forecast_days")).toBe("7");
